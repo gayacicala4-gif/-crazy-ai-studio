@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111026">
+  <meta name="description" content="CRAZY AI STUDIO - organizza le tue idee per creare video AI.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <title>CRAZY AI STUDIO</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0e0d1b;--panel:#19172b;--panel2:#211e38;--line:#393451;--text:#f7f5ff;--muted:#b8b2d0;--accent:#a78bfa;--accent2:#ec4899;--good:#86efac}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 85% 0%,#30204e 0,transparent 34%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+    button,input,textarea,select{font:inherit} button{cursor:pointer}
+    .wrap{max-width:980px;margin:auto;padding:20px 16px 48px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+    .brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#8b5cf6,#ec4899);display:grid;place-items:center;font-size:25px;box-shadow:0 8px 30px #a855f755}
+    h1{font-size:clamp(20px,4vw,27px);line-height:1.1;margin:0}.tag{color:var(--muted);font-size:12px;letter-spacing:.12em}
+    .top-actions{display:flex;gap:8px;align-items:center} select,.field,textarea{width:100%;border:1px solid var(--line);background:#100f20;color:var(--text);border-radius:12px;padding:12px;outline:none}
+    select:focus,.field:focus,textarea:focus{border-color:var(--accent)} .lang{width:auto;max-width:145px;padding:9px}
+    .hero{padding:24px;border:1px solid #55427d;border-radius:22px;background:linear-gradient(135deg,#282044,#17152a 70%);margin-bottom:18px}
+    .eyebrow{color:#d8b4fe;font-weight:700;font-size:12px;letter-spacing:.14em}.hero h2{font-size:clamp(25px,6vw,40px);margin:7px 0}.hero p{color:var(--muted);margin:0;max-width:650px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:14px}
+    .card h3{margin:0 0 14px;font-size:18px}.field-label{display:block;font-weight:650;font-size:13px;margin:12px 0 6px;color:#e7e2f5}
+    textarea{min-height:120px;resize:vertical}.hint{font-size:12px;color:var(--muted);margin-top:5px}
+    .btn{border:0;border-radius:13px;padding:12px 16px;font-weight:750;color:#160f2b;background:linear-gradient(100deg,#c4b5fd,#f0abfc)}.btn.secondary{background:#2b2742;color:var(--text);border:1px solid var(--line)}.btn.small{padding:8px 11px;font-size:13px}
+    .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.tabs{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:9px 14px}.tab.active{background:#3a2b60;color:white;border-color:#8065c5}
+    .result{white-space:pre-wrap;background:#100f20;border:1px dashed #71639a;border-radius:13px;padding:14px;color:#f0eafa;min-height:70px}
+    .project{padding:13px;border:1px solid var(--line);border-radius:13px;margin:9px 0;background:#141225}.project strong{display:block}.project p{color:var(--muted);font-size:13px;margin:5px 0 10px}.project-actions{display:flex;gap:8px}
+    .notice{font-size:12px;color:var(--muted);padding:12px;border-radius:12px;background:#171528;border:1px solid var(--line);margin-top:14px}
+    .empty{color:var(--muted);padding:12px 0}.hidden{display:none!important} footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
+    @media(max-width:650px){.grid{grid-template-columns:1fr}.wrap{padding:14px 12px 36px}.hero{padding:19px}.top-actions{align-items:flex-end;flex-direction:column}.lang{max-width:130px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="logo">⚡</div><div><h1>CRAZY AI STUDIO</h1><div class="tag">IMAGINE · CREATE · SHARE</div></div></div>
+    <div class="top-actions">
+      <select id="appLang" class="lang" aria-label="App language">
+        <option value="it">🇮🇹 Italiano</option><option value="en">🇬🇧 English</option><option value="es">🇪🇸 Español</option>
+      </select>
+      <button id="installBtn" class="btn secondary small hidden">＋ Installa</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">✨ MAGIC AI</div>
+    <h2 data-i18n="heroTitle">La tua idea. Il tuo video.</h2>
+    <p data-i18n="heroText">Descrivi quello che immagini: prepara qui il progetto, scegli personaggi, voci, lingua e formato.</p>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="create" data-i18n="tabCreate">Crea video</button>
+    <button class="tab" data-tab="projects" data-i18n="tabProjects">I miei progetti</button>
+    <button class="tab" data-tab="about" data-i18n="tabAbout">Informazioni</button>
+  </nav>
+
+  <main>
+    <section id="createPanel">
+      <div class="card">
+        <h3 data-i18n="ideaTitle">1. Racconta cosa vuoi creare</h3>
+        <label class="field-label" for="idea" data-i18n="ideaLabel">La tua idea</label>
+        <textarea id="idea" data-placeholder="ideaPlaceholder" placeholder="Es. Un gatto anziano e un cane bambino litigano in un ristorante..."></textarea>
+        <div class="hint" data-i18n="ideaHint">Più dettagli aggiungi, meglio sarà possibile preparare la scena.</div>
+      </div>
+      <div class="card">
+        <h3 data-i18n="settingsTitle">2. Imposta il video</h3>
+        <div class="grid">
+          <div><label class="field-label" for="platform" data-i18n="platform">Piattaforma</label>
+            <select id="platform"><option>YouTube video</option><option>YouTube Shorts</option><option>TikTok</option><option>Instagram Reels</option><option>Facebook Reels</option></select></div>
+          <div><label class="field-label" for="format" data-i18n="format">Formato</label>
+            <select id="format"><option value="9:16">Verticale 9:16</option><option value="16:9">Orizzontale 16:9</option><option value="1:1">Quadrato 1:1</option></select></div>
+          <div><label class="field-label" for="videoLang" data-i18n="videoLang">Lingua del video</label>
+            <select id="videoLang"><option>Italiano</option><option>English</option><option>Español</option></select></div>
+          <div><label class="field-label" for="duration" data-i18n="duration">Durata</label>
+            <select id="duration"><option>15 secondi</option><option>30 secondi</option><option>60 secondi</option><option>90 secondi</option><option>5 minuti</option><option>10 minuti</option><option>20 minuti</option><option>Personalizzata</option></select></div>
+          <div><label class="field-label" for="voice1" data-i18n="voice1">Voce personaggio 1</label>
+            <select id="voice1"><option>Voce maschile anziana</option><option>Voce femminile anziana</option><option>Voce maschile adulta</option><option>Voce femminile adulta</option><option>Voce da bambino</option><option>Voce da bambina</option></select></div>
+          <div><label class="field-label" for="voice2" data-i18n="voice2">Voce personaggio 2</label>
+            <select id="voice2"><option>Voce da bambino</option><option>Voce da bambina</option><option>Voce maschile adulta</option><option>Voce femminile adulta</option><option>Voce maschile anziana</option><option>Voce femminile anziana</option></select></div>
+        </div>
+        <div class="notice" data-i18n="lipNote">Lip sync e voci sono impostazioni del progetto: per generare davvero audio e video servirà collegare un servizio AI.</div>
+        <div class="actions"><button id="generateBtn" class="btn" data-i18n="generate">✨ Prepara il progetto MAGIC AI</button><button id="clearBtn" class="btn secondary" data-i18n="clear">Pulisci</button></div>
+      </div>
+      <div class="card">
+        <h3 data-i18n="promptTitle">3. Prompt preparato</h3>
+        <div id="promptOutput" class="result" data-i18n="promptEmpty">Il prompt apparirà qui dopo aver premuto “Prepara il progetto”.</div>
+        <div class="actions"><button id="copyBtn" class="btn secondary small" data-i18n="copy">Copia prompt</button><button id="saveBtn" class="btn small" data-i18n="save">Salva progetto</button></div>
+      </div>
+    </section>
+
+    <section id="projectsPanel" class="hidden">
+      <div class="card"><h3 data-i18n="savedTitle">I miei progetti salvati su questo dispositivo</h3><div id="projectList" class="empty" data-i18n="emptyProjects">Non hai ancora salvato progetti.</div></div>
+    </section>
+    <section id="aboutPanel" class="hidden">
+      <div class="card"><h3 data-i18n="aboutTitle">Questa prima versione</h3>
+        <p data-i18n="aboutText">Questa è una prima web app installabile. Puoi preparare prompt e salvare progetti su questo dispositivo.</p>
+        <div class="notice" data-i18n="limits">Non genera ancora filmati, voci o labiale e non crea account online. Queste funzioni richiedono collegamenti a servizi AI e un backend sicuro. I progetti salvati qui restano nel browser di questo dispositivo.</div>
+      </div>
+    </section>
+  </main>
+  <footer>CRAZY AI STUDIO · Prima versione PWA · v0.1</footer>
+</div>
+<script>
+const translations={
+it:{heroTitle:"La tua idea. Il tuo video.",heroText:"Descrivi quello che immagini: prepara qui il progetto, scegli personaggi, voci, lingua e formato.",tabCreate:"Crea video",tabProjects:"I miei progetti",tabAbout:"Informazioni",ideaTitle:"1. Racconta cosa vuoi creare",ideaLabel:"La tua idea",ideaPlaceholder:"Es. Un gatto anziano e un cane bambino litigano in un ristorante...",ideaHint:"Più dettagli aggiungi, meglio sarà possibile preparare la scena.",settingsTitle:"2. Imposta il video",platform:"Piattaforma",format:"Formato",videoLang:"Lingua del video",duration:"Durata",voice1:"Voce personaggio 1",voice2:"Voce personaggio 2",lipNote:"Lip sync e voci sono impostazioni del progetto: per generare davvero audio e video servirà collegare un servizio AI.",generate:"✨ Prepara il progetto MAGIC AI",clear:"Pulisci",promptTitle:"3. Prompt preparato",promptEmpty:"Il prompt apparirà qui dopo aver premuto “Prepara il progetto”.",copy:"Copia prompt",save:"Salva progetto",savedTitle:"I miei progetti salvati su questo dispositivo",emptyProjects:"Non hai ancora salvato progetti.",aboutTitle:"Questa prima versione",aboutText:"Questa è una prima web app installabile. Puoi preparare prompt e salvare progetti su questo dispositivo.",limits:"Non genera ancora filmati, voci o labiale e non crea account online. Queste funzioni richiedono collegamenti a servizi AI e un backend sicuro. I progetti salvati qui restano nel browser di questo dispositivo.",install:"＋ Installa",copyOk:"Prompt copiato.",needIdea:"Prima scrivi la tua idea.",saved:"Progetto salvato su questo dispositivo.",delete:"Elimina",open:"Apri",confirmDelete:"Vuoi eliminare questo progetto?"},
+en:{heroTitle:"Your idea. Your video.",heroText:"Describe what you imagine: prepare your project here and choose voices, language and format.",tabCreate:"Create video",tabProjects:"My projects",tabAbout:"About",ideaTitle:"1. Describe what you want to create",ideaLabel:"Your idea",ideaPlaceholder:"E.g. An elderly cat and a puppy argue in a restaurant...",ideaHint:"The more detail you add, the easier it is to plan the scene.",settingsTitle:"2. Set up your video",platform:"Platform",format:"Format",videoLang:"Video language",duration:"Duration",voice1:"Character 1 voice",voice2:"Character 2 voice",lipNote:"Lip sync and voices are project settings: an AI service must be connected to generate actual audio and video.",generate:"✨ Prepare MAGIC AI project",clear:"Clear",promptTitle:"3. Prepared prompt",promptEmpty:"Your prompt will appear here after you press “Prepare project”.",copy:"Copy prompt",save:"Save project",savedTitle:"My projects saved on this device",emptyProjects:"You have not saved any projects yet.",aboutTitle:"This first version",aboutText:"This is an initial installable web app. You can prepare prompts and save projects on this device.",limits:"It does not generate videos, voices or lip sync yet, and it does not create online accounts. Those features require AI services and a secure backend. Projects saved here stay in this device's browser.",install:"＋ Install",copyOk:"Prompt copied.",needIdea:"Please write your idea first.",saved:"Project saved on this device.",delete:"Delete",open:"Open",confirmDelete:"Delete this project?"},
+es:{heroTitle:"Tu idea. Tu vídeo.",heroText:"Describe lo que imaginas: prepara aquí tu proyecto y elige voces, idioma y formato.",tabCreate:"Crear vídeo",tabProjects:"Mis proyectos",tabAbout:"Información",ideaTitle:"1. Describe lo que quieres crear",ideaLabel:"Tu idea",ideaPlaceholder:"Ej. Un gato anciano y un cachorro discuten en un restaurante...",ideaHint:"Cuantos más detalles añadas, mejor se podrá preparar la escena.",settingsTitle:"2. Configura el vídeo",platform:"Plataforma",format:"Formato",videoLang:"Idioma del vídeo",duration:"Duración",voice1:"Voz del personaje 1",voice2:"Voz del personaje 2",lipNote:"La sincronización labial y las voces son ajustes del proyecto: se necesita conectar un servicio de IA para generar audio y vídeo reales.",generate:"✨ Preparar proyecto MAGIC AI",clear:"Limpiar",promptTitle:"3. Prompt preparado",promptEmpty:"El prompt aparecerá aquí después de pulsar “Preparar proyecto”.",copy:"Copiar prompt",save:"Guardar proyecto",savedTitle:"Mis proyectos guardados en este dispositivo",emptyProjects:"Todavía no has guardado proyectos.",aboutTitle:"Esta primera versión",aboutText:"Esta es una primera aplicación web instalable. Puedes preparar prompts y guardar proyectos en este dispositivo.",limits:"Todavía no genera vídeos, voces ni sincronización labial, y no crea cuentas en línea. Estas funciones requieren servicios de IA y un backend seguro. Los proyectos guardados aquí permanecen en el navegador de este dispositivo.",install:"＋ Instalar",copyOk:"Prompt copiado.",needIdea:"Primero escribe tu idea.",saved:"Proyecto guardado en este dispositivo.",delete:"Eliminar",open:"Abrir",confirmDelete:"¿Eliminar este proyecto?"}
+};
+const $=id=>document.getElementById(id);let currentPrompt="";let deferredInstall=null;
+function t(k){return translations[$("appLang").value][k]||k}
+function setLanguage(){const lang=$("appLang").value;document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(translations[lang][k])el.textContent=translations[lang][k]});document.querySelectorAll("[data-placeholder]").forEach(el=>el.placeholder=t(el.dataset.placeholder));$("installBtn").textContent=t("install");renderProjects()}
+$("appLang").addEventListener("change",setLanguage);
+document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b===btn));["create","projects","about"].forEach(x=>$(x+"Panel").classList.toggle("hidden",x!==btn.dataset.tab));if(btn.dataset.tab==="projects")renderProjects()}));
+function makePrompt(){const idea=$("idea").value.trim();if(!idea){alert(t("needIdea"));return ""}return `CRAZY AI STUDIO — MAGIC AI\n\nIDEA DELL'UTENTE:\n${idea}\n\nIMPOSTAZIONI:\n- Piattaforma: ${$("platform").value}\n- Formato: ${$("format").value}\n- Lingua parlata nel video: ${$("videoLang").value}\n- Durata desiderata: ${$("duration").value}\n- Voce personaggio 1: ${$("voice1").value}\n- Voce personaggio 2: ${$("voice2").value}\n\nISTRUZIONI PER IL GENERATORE AI:\nSegui fedelmente l'idea dell'utente senza cambiare la storia o ignorare i dettagli. Organizza il video in scene coerenti. Mantieni costanti aspetto, abiti e identità dei personaggi in tutte le scene. Usa la lingua indicata per tutti i dialoghi. Assegna a ogni personaggio la voce scelta e sincronizza il movimento delle labbra con le parole pronunciate, se il servizio AI lo supporta. Rispetta formato, piattaforma e durata. Se un dettaglio non è realizzabile, segnalalo invece di sostituirlo in silenzio.`}
+$("generateBtn").addEventListener("click",()=>{currentPrompt=makePrompt();if(currentPrompt)$("promptOutput").textContent=currentPrompt});
+$("clearBtn").addEventListener("click",()=>{$("idea").value="";$("promptOutput").textContent=t("promptEmpty");currentPrompt=""});
+$("copyBtn").addEventListener("click",async()=>{if(!currentPrompt)return;try{await navigator.clipboard.writeText(currentPrompt);alert(t("copyOk"))}catch(e){alert(currentPrompt)}});
+function getProjects(){try{return JSON.parse(localStorage.getItem("crazyaistudio_projects")||"[]")}catch(e){return []}}
+function saveProjects(p){localStorage.setItem("crazyaistudio_projects",JSON.stringify(p))}
+$("saveBtn").addEventListener("click",()=>{if(!currentPrompt){currentPrompt=makePrompt();if(!currentPrompt)return;$("promptOutput").textContent=currentPrompt}const p=getProjects();p.unshift({id:Date.now(),title:$("idea").value.trim().slice(0,55)||"Nuovo progetto",idea:$("idea").value,platform:$("platform").value,format:$("format").value,videoLang:$("videoLang").value,duration:$("duration").value,voice1:$("voice1").value,voice2:$("voice2").value,prompt:currentPrompt,created:new Date().toLocaleString()});saveProjects(p);alert(t("saved"));renderProjects()});
+function renderProjects(){const list=$("projectList");const p=getProjects();if(!p.length){list.className="empty";list.textContent=t("emptyProjects");return}list.className="";list.innerHTML="";p.forEach(item=>{const div=document.createElement("div");div.className="project";const title=document.createElement("strong");title.textContent=item.title;const meta=document.createElement("p");meta.textContent=`${item.platform} · ${item.format} · ${item.videoLang} · ${item.created}`;const actions=document.createElement("div");actions.className="project-actions";const open=document.createElement("button");open.className="btn secondary small";open.textContent=t("open");open.onclick=()=>{ $("idea").value=item.idea;$("platform").value=item.platform;$("format").value=item.format;$("videoLang").value=item.videoLang;$("duration").value=item.duration;$("voice1").value=item.voice1;$("voice2").value=item.voice2;currentPrompt=item.prompt;$("promptOutput").textContent=item.prompt;document.querySelector('[data-tab="create"]').click()};const del=document.createElement("button");del.className="btn secondary small";del.textContent=t("delete");del.onclick=()=>{if(confirm(t("confirmDelete"))){saveProjects(getProjects().filter(x=>x.id!==item.id));renderProjects()}};actions.append(open,del);div.append(title,meta,actions);list.append(div)})}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("installBtn").classList.remove("hidden")});
+$("installBtn").addEventListener("click",async()=>{if(!deferredInstall){alert("Apri il menu di Chrome e scegli “Aggiungi a schermata Home”.");return}deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("installBtn").classList.add("hidden")});
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+setLanguage();renderProjects();
+</script>
+</body></html>
